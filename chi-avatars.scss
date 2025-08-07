@@ -1,0 +1,83 @@
+// Chi Avatars Component - Simplified version for component sharing demo
+
+// Avatar sizes
+$avatar-sizes: (
+  xs: 0.75rem,
+  sm: 1rem,
+  sm--2: 1.25rem,
+  sm--3: 1.5rem,
+  md: 2rem,
+  lg: 4rem,
+  xl: 6rem,
+  xxl: 8rem
+);
+
+// Avatar colors
+$avatar-grey-border-color: #6c757d;
+$avatar-grey-text-color: #ffffff;
+$avatar-red-border-color: #dc3545;
+$avatar-red-text-color: #ffffff;
+$avatar-blue-border-color: #007bff;
+$avatar-blue-text-color: #ffffff;
+$avatar-green-border-color: #28a745;
+$avatar-green-text-color: #ffffff;
+
+.chi-avatar {
+  align-items: center;
+  background-color: transparent;
+  border: 0.0625rem solid;
+  border-radius: 50%;
+  color: #ffffff;
+  display: inline-flex;
+  font-weight: 600;
+  justify-content: center;
+  line-height: 1;
+  text-align: center;
+  text-decoration: none;
+  vertical-align: middle;
+
+  // Default size
+  height: 2rem;
+  width: 2rem;
+  font-size: 0.875rem;
+
+  // Sizes
+  @each $size, $value in $avatar-sizes {
+    &.-#{$size} {
+      height: $value;
+      width: $value;
+      font-size: calc(#{$value} * 0.4);
+    }
+  }
+
+  // Colors
+  &.-grey {
+    border-color: $avatar-grey-border-color;
+    background-color: $avatar-grey-border-color;
+    color: $avatar-grey-text-color;
+  }
+
+  &.-red {
+    border-color: $avatar-red-border-color;
+    background-color: $avatar-red-border-color;
+    color: $avatar-red-text-color;
+  }
+
+  &.-blue {
+    border-color: $avatar-blue-border-color;
+    background-color: $avatar-blue-border-color;
+    color: $avatar-blue-text-color;
+  }
+
+  &.-green {
+    border-color: $avatar-green-border-color;
+    background-color: $avatar-green-border-color;
+    color: $avatar-green-text-color;
+  }
+
+  img {
+    border-radius: 50%;
+    height: 100%;
+    width: 100%;
+  }
+}

@@ -1,0 +1,177 @@
+// Chi Toolbar Component - Simplified version for component sharing demo
+
+// Toolbar variables
+$toolbar-bg: #f8f9fa;
+$toolbar-border-color: #dee2e6;
+$toolbar-padding: 0.5rem 1rem;
+$toolbar-item-spacing: 0.5rem;
+
+.chi-toolbar {
+  align-items: center;
+  background-color: $toolbar-bg;
+  border: 1px solid $toolbar-border-color;
+  border-radius: 0.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: $toolbar-item-spacing;
+  justify-content: space-between;
+  padding: $toolbar-padding;
+
+  &__start {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: $toolbar-item-spacing;
+  }
+
+  &__end {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: $toolbar-item-spacing;
+  }
+
+  &__center {
+    align-items: center;
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    gap: $toolbar-item-spacing;
+    justify-content: center;
+  }
+
+  &__item {
+    align-items: center;
+    display: flex;
+    flex-shrink: 0;
+  }
+
+  &__divider {
+    background-color: $toolbar-border-color;
+    height: 1.5rem;
+    width: 1px;
+  }
+
+  &__title {
+    color: #212529;
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0;
+  }
+
+  &__subtitle {
+    color: #6c757d;
+    font-size: 0.875rem;
+    margin: 0;
+  }
+
+  // Toolbar variants
+  &.-dark {
+    background-color: #343a40;
+    border-color: #495057;
+
+    .chi-toolbar__title {
+      color: #ffffff;
+    }
+
+    .chi-toolbar__subtitle {
+      color: #adb5bd;
+    }
+
+    .chi-toolbar__divider {
+      background-color: #495057;
+    }
+  }
+
+  &.-light {
+    background-color: #ffffff;
+    border-color: #dee2e6;
+  }
+
+  &.-transparent {
+    background-color: transparent;
+    border: none;
+  }
+
+  // Toolbar sizes
+  &.-sm {
+    padding: 0.25rem 0.75rem;
+    gap: 0.25rem;
+
+    .chi-toolbar__start,
+    .chi-toolbar__end,
+    .chi-toolbar__center {
+      gap: 0.25rem;
+    }
+
+    .chi-toolbar__title {
+      font-size: 0.875rem;
+    }
+
+    .chi-toolbar__subtitle {
+      font-size: 0.75rem;
+    }
+  }
+
+  &.-lg {
+    padding: 0.75rem 1.5rem;
+    gap: 0.75rem;
+
+    .chi-toolbar__start,
+    .chi-toolbar__end,
+    .chi-toolbar__center {
+      gap: 0.75rem;
+    }
+
+    .chi-toolbar__title {
+      font-size: 1.125rem;
+    }
+
+    .chi-toolbar__subtitle {
+      font-size: 1rem;
+    }
+  }
+
+  // Toolbar positions
+  &.-top {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    border-bottom: none;
+  }
+
+  &.-bottom {
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    border-top: none;
+  }
+
+  &.-left {
+    border-bottom-left-radius: 0;
+    border-top-left-radius: 0;
+    border-left: none;
+  }
+
+  &.-right {
+    border-bottom-right-radius: 0;
+    border-top-right-radius: 0;
+    border-right: none;
+  }
+
+  // Responsive behavior
+  @media (max-width: 767.98px) {
+    flex-direction: column;
+    align-items: stretch;
+
+    .chi-toolbar__start,
+    .chi-toolbar__end,
+    .chi-toolbar__center {
+      justify-content: center;
+      width: 100%;
+    }
+
+    .chi-toolbar__center {
+      order: -1;
+      margin-bottom: 0.5rem;
+    }
+  }
+}

@@ -1,0 +1,172 @@
+// Chi Progress Component - Simplified version for component sharing demo
+
+// Progress variables
+$progress-height: 1rem;
+$progress-bg: #e9ecef;
+$progress-border-radius: 0.25rem;
+$progress-bar-bg: #007bff;
+$progress-bar-color: #ffffff;
+$progress-bar-transition: width 0.6s ease;
+
+.chi-progress {
+  background-color: $progress-bg;
+  border-radius: $progress-border-radius;
+  display: flex;
+  font-size: 0.75rem;
+  height: $progress-height;
+  line-height: 0;
+  overflow: hidden;
+
+  &__bar {
+    background-color: $progress-bar-bg;
+    color: $progress-bar-color;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+    text-align: center;
+    transition: $progress-bar-transition;
+    white-space: nowrap;
+  }
+
+  // Progress variants
+  &.-success .chi-progress__bar {
+    background-color: #28a745;
+  }
+
+  &.-info .chi-progress__bar {
+    background-color: #17a2b8;
+  }
+
+  &.-warning .chi-progress__bar {
+    background-color: #ffc107;
+  }
+
+  &.-danger .chi-progress__bar {
+    background-color: #dc3545;
+  }
+
+  // Progress sizes
+  &.-xs {
+    height: 0.25rem;
+  }
+
+  &.-sm {
+    height: 0.5rem;
+  }
+
+  &.-lg {
+    height: 1.5rem;
+    font-size: 0.875rem;
+  }
+
+  &.-xl {
+    height: 2rem;
+    font-size: 1rem;
+  }
+
+  // Striped progress
+  &.-striped .chi-progress__bar {
+    background-image: linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.15) 25%,
+      transparent 25%,
+      transparent 50%,
+      rgba(255, 255, 255, 0.15) 50%,
+      rgba(255, 255, 255, 0.15) 75%,
+      transparent 75%,
+      transparent
+    );
+    background-size: 1rem 1rem;
+  }
+
+  // Animated progress
+  &.-animated .chi-progress__bar {
+    animation: chi-progress-bar-stripes 1s linear infinite;
+  }
+}
+
+// Progress bar animation
+@keyframes chi-progress-bar-stripes {
+  0% {
+    background-position: 1rem 0;
+  }
+  100% {
+    background-position: 0 0;
+  }
+}
+
+// Circular progress
+.chi-progress-circle {
+  display: inline-block;
+  position: relative;
+
+  &__svg {
+    transform: rotate(-90deg);
+  }
+
+  &__track {
+    fill: none;
+    stroke: $progress-bg;
+    stroke-width: 4;
+  }
+
+  &__bar {
+    fill: none;
+    stroke: $progress-bar-bg;
+    stroke-width: 4;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.6s ease;
+  }
+
+  &__text {
+    color: #212529;
+    font-size: 0.875rem;
+    font-weight: 600;
+    left: 50%;
+    position: absolute;
+    text-anchor: middle;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  // Circular progress sizes
+  &.-sm {
+    .chi-progress-circle__svg {
+      height: 2rem;
+      width: 2rem;
+    }
+
+    .chi-progress-circle__text {
+      font-size: 0.75rem;
+    }
+  }
+
+  &.-lg {
+    .chi-progress-circle__svg {
+      height: 6rem;
+      width: 6rem;
+    }
+
+    .chi-progress-circle__text {
+      font-size: 1.125rem;
+    }
+  }
+
+  // Circular progress variants
+  &.-success .chi-progress-circle__bar {
+    stroke: #28a745;
+  }
+
+  &.-info .chi-progress-circle__bar {
+    stroke: #17a2b8;
+  }
+
+  &.-warning .chi-progress-circle__bar {
+    stroke: #ffc107;
+  }
+
+  &.-danger .chi-progress-circle__bar {
+    stroke: #dc3545;
+  }
+}

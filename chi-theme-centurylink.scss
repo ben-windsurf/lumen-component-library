@@ -1,0 +1,200 @@
+// Chi CenturyLink Theme - Simplified version for component sharing demo
+
+// CenturyLink Brand Colors
+$centurylink-mint-100: #00856a;
+$centurylink-mint-90: #00a67c;
+$centurylink-mint-80: #00c78e;
+$centurylink-mint-70: #48d597;
+$centurylink-mint-60: #6ee0a8;
+$centurylink-mint-50: #94ecb9;
+$centurylink-mint-40: #baf7ca;
+$centurylink-mint-30: #d7fce0;
+$centurylink-mint-20: #e8fef0;
+$centurylink-mint-10: #f4fff8;
+
+// CenturyLink Blues
+$centurylink-blue-100: #001e60;
+$centurylink-blue-90: #0047bb;
+$centurylink-blue-80: #0066ff;
+$centurylink-blue-70: #3385ff;
+$centurylink-blue-60: #66a3ff;
+$centurylink-blue-50: #99c2ff;
+$centurylink-blue-40: #cce0ff;
+$centurylink-blue-30: #e6f0ff;
+$centurylink-blue-20: #f0f7ff;
+$centurylink-blue-10: #f8fbff;
+
+// CenturyLink Greys
+$centurylink-grey-100: #242526;
+$centurylink-grey-90: #313336;
+$centurylink-grey-80: #3f4145;
+$centurylink-grey-70: #53565a;
+$centurylink-grey-60: #65686c;
+$centurylink-grey-50: #8e9399;
+$centurylink-grey-40: #acb0b5;
+$centurylink-grey-35: #c0c3c8;
+$centurylink-grey-30: #d0d4d9;
+$centurylink-grey-25: #dadee2;
+$centurylink-grey-20: #edf0f2;
+$centurylink-grey-15: #f4f5f6;
+$centurylink-grey-10: #f8f9f9;
+
+// CenturyLink Status Colors
+$centurylink-green-70: #00a651;
+$centurylink-yellow-70: #f0b323;
+$centurylink-red-70: #dc3545;
+
+// CenturyLink Theme Variables
+.chi-theme-centurylink {
+  // Primary colors
+  --chi-color-primary: #{$centurylink-mint-70};
+  --chi-color-primary-hover: #{$centurylink-mint-80};
+  --chi-color-primary-active: #{$centurylink-mint-90};
+
+  // Secondary colors
+  --chi-color-secondary: #{$centurylink-blue-70};
+  --chi-color-secondary-hover: #{$centurylink-blue-80};
+  --chi-color-secondary-active: #{$centurylink-blue-90};
+
+  // Status colors
+  --chi-color-success: #{$centurylink-green-70};
+  --chi-color-warning: #{$centurylink-yellow-70};
+  --chi-color-danger: #{$centurylink-red-70};
+  --chi-color-info: #{$centurylink-blue-70};
+
+  // Background colors
+  --chi-color-background-base: #{$centurylink-grey-10};
+  --chi-color-background-alt: #{$centurylink-grey-15};
+  --chi-color-background-muted: #{$centurylink-grey-20};
+
+  // Text colors
+  --chi-color-text-base: #{$centurylink-grey-100};
+  --chi-color-text-muted: #{$centurylink-grey-70};
+  --chi-color-text-inverse: #ffffff;
+
+  // Border colors
+  --chi-color-border-base: #{$centurylink-grey-30};
+  --chi-color-border-light: #{$centurylink-grey-25};
+  --chi-color-border-dark: #{$centurylink-grey-50};
+
+  // Font family
+  --chi-font-family-base: 'Maison Neue', Arial, Helvetica, Verdana, sans-serif;
+  --chi-font-family-mono: Menlo, Consolas, 'Liberation Mono', Courier, monospace;
+
+  // Font sizes
+  --chi-font-size-xs: 0.75rem;
+  --chi-font-size-sm: 0.8125rem;
+  --chi-font-size-md: 0.875rem;
+  --chi-font-size-lg: 1rem;
+  --chi-font-size-xl: 1.125rem;
+
+  // Font weights
+  --chi-font-weight-light: 300;
+  --chi-font-weight-normal: 400;
+  --chi-font-weight-semi-bold: 600;
+  --chi-font-weight-bold: 700;
+
+  // Border radius
+  --chi-border-radius-base: 0;
+  --chi-border-radius-lg: 0;
+
+  // Shadows
+  --chi-shadow-sm: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+  --chi-shadow-md: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.15);
+  --chi-shadow-lg: 0 0.5rem 1rem rgba(0, 0, 0, 0.175);
+
+  // Component-specific overrides
+  .chi-button.-primary {
+    background-color: var(--chi-color-primary);
+    border-color: var(--chi-color-primary);
+    border-radius: var(--chi-border-radius-base);
+
+    &:hover {
+      background-color: var(--chi-color-primary-hover);
+      border-color: var(--chi-color-primary-hover);
+    }
+
+    &:active {
+      background-color: var(--chi-color-primary-active);
+      border-color: var(--chi-color-primary-active);
+    }
+  }
+
+  .chi-button.-secondary {
+    background-color: var(--chi-color-secondary);
+    border-color: var(--chi-color-secondary);
+    border-radius: var(--chi-border-radius-base);
+
+    &:hover {
+      background-color: var(--chi-color-secondary-hover);
+      border-color: var(--chi-color-secondary-hover);
+    }
+
+    &:active {
+      background-color: var(--chi-color-secondary-active);
+      border-color: var(--chi-color-secondary-active);
+    }
+  }
+
+  .chi-link {
+    color: var(--chi-color-primary);
+
+    &:hover {
+      color: var(--chi-color-primary-hover);
+    }
+  }
+
+  .chi-header {
+    background-color: var(--chi-color-background-base);
+    border-bottom-color: var(--chi-color-border-base);
+  }
+
+  .chi-sidebar {
+    background-color: var(--chi-color-background-alt);
+    border-right-color: var(--chi-color-border-base);
+  }
+
+  .chi-card {
+    background-color: var(--chi-color-background-base);
+    border-color: var(--chi-color-border-light);
+    border-radius: var(--chi-border-radius-base);
+  }
+
+  .chi-tabs__item a.-active {
+    color: var(--chi-color-primary);
+    border-bottom-color: var(--chi-color-primary);
+  }
+
+  .chi-tag.-primary {
+    background-color: var(--chi-color-primary);
+    border-color: var(--chi-color-primary);
+    border-radius: var(--chi-border-radius-base);
+  }
+
+  .chi-progress__bar {
+    background-color: var(--chi-color-primary);
+  }
+
+  .chi-modal__content {
+    background-color: var(--chi-color-background-base);
+    border-radius: var(--chi-border-radius-base);
+  }
+
+  .chi-dropdown__menu {
+    background-color: var(--chi-color-background-base);
+    border-color: var(--chi-color-border-base);
+    border-radius: var(--chi-border-radius-base);
+  }
+
+  .chi-avatar.-primary {
+    background-color: var(--chi-color-primary);
+    border-color: var(--chi-color-primary);
+    border-radius: 50%;
+  }
+
+  .chi-toolbar {
+    background-color: var(--chi-color-background-alt);
+    border-color: var(--chi-color-border-base);
+    border-radius: var(--chi-border-radius-base);
+  }
+}

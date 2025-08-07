@@ -1,0 +1,144 @@
+// Chi Header Component - Simplified version for component sharing demo
+
+// Header variables
+$header-bg: #ffffff;
+$header-border-color: #dee2e6;
+$header-height: 4rem;
+$header-padding: 0 1rem;
+$header-brand-font-size: 1.25rem;
+$header-brand-font-weight: 600;
+$header-link-color: #495057;
+$header-link-hover-color: #007bff;
+
+.chi-header {
+  align-items: center;
+  background-color: $header-bg;
+  border-bottom: 1px solid $header-border-color;
+  display: flex;
+  flex-wrap: wrap;
+  height: $header-height;
+  justify-content: space-between;
+  padding: $header-padding;
+  position: relative;
+  width: 100%;
+
+  &__brand {
+    align-items: center;
+    color: #212529;
+    display: flex;
+    font-size: $header-brand-font-size;
+    font-weight: $header-brand-font-weight;
+    line-height: 1.2;
+    margin-right: 1rem;
+    text-decoration: none;
+    white-space: nowrap;
+
+    &:hover {
+      color: #212529;
+      text-decoration: none;
+    }
+
+    img {
+      height: 2rem;
+      margin-right: 0.5rem;
+    }
+  }
+
+  &__content {
+    align-items: center;
+    display: flex;
+    flex: 1;
+    justify-content: space-between;
+  }
+
+  &__start {
+    align-items: center;
+    display: flex;
+  }
+
+  &__end {
+    align-items: center;
+    display: flex;
+  }
+
+  &__nav {
+    align-items: center;
+    display: flex;
+    flex-direction: row;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    .chi-header__nav-item {
+      margin: 0;
+
+      a {
+        color: $header-link-color;
+        display: block;
+        font-weight: 500;
+        line-height: 1.5;
+        padding: 0.5rem 1rem;
+        text-decoration: none;
+        transition: color 0.15s ease-in-out;
+
+        &:hover,
+        &:focus {
+          color: $header-link-hover-color;
+          text-decoration: none;
+        }
+
+        &.-active {
+          color: $header-link-hover-color;
+          font-weight: 600;
+        }
+      }
+    }
+  }
+
+  &__toolbar {
+    align-items: center;
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  // Header variants
+  &.-portal {
+    background-color: #f8f9fa;
+    border-bottom-color: #e9ecef;
+  }
+
+  &.-dark {
+    background-color: #343a40;
+    border-bottom-color: #495057;
+
+    .chi-header__brand {
+      color: #ffffff;
+
+      &:hover {
+        color: #ffffff;
+      }
+    }
+
+    .chi-header__nav-item a {
+      color: #ffffff;
+
+      &:hover,
+      &:focus,
+      &.-active {
+        color: #17a2b8;
+      }
+    }
+  }
+
+  // Responsive behavior
+  @media (max-width: 767.98px) {
+    &__nav {
+      display: none;
+    }
+
+    &__brand {
+      font-size: 1rem;
+      margin-right: 0.5rem;
+    }
+  }
+}

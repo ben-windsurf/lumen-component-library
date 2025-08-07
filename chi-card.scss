@@ -1,0 +1,114 @@
+// Chi Card Component - Simplified version for component sharing demo
+
+// Card variables
+$card-border-radius: 0.25rem;
+$card-border-color: #dee2e6;
+$card-bg: #ffffff;
+$card-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+$card-padding: 1.25rem;
+
+.chi-card {
+  background-color: $card-bg;
+  border: 1px solid $card-border-color;
+  border-radius: $card-border-radius;
+  box-shadow: $card-shadow;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  position: relative;
+  word-wrap: break-word;
+
+  &__header {
+    background-color: transparent;
+    border-bottom: 1px solid $card-border-color;
+    padding: $card-padding;
+
+    &:first-child {
+      border-radius: calc(#{$card-border-radius} - 1px) calc(#{$card-border-radius} - 1px) 0 0;
+    }
+
+    .chi-card__title {
+      color: #212529;
+      font-size: 1.25rem;
+      font-weight: 500;
+      line-height: 1.2;
+      margin: 0;
+    }
+
+    .chi-card__subtitle {
+      color: #6c757d;
+      font-size: 0.875rem;
+      margin: 0;
+      margin-top: 0.25rem;
+    }
+  }
+
+  &__content {
+    flex: 1 1 auto;
+    padding: $card-padding;
+
+    &:first-child {
+      border-radius: calc(#{$card-border-radius} - 1px) calc(#{$card-border-radius} - 1px) 0 0;
+    }
+
+    &:last-child {
+      border-radius: 0 0 calc(#{$card-border-radius} - 1px) calc(#{$card-border-radius} - 1px);
+    }
+  }
+
+  &__footer {
+    background-color: transparent;
+    border-top: 1px solid $card-border-color;
+    padding: $card-padding;
+
+    &:last-child {
+      border-radius: 0 0 calc(#{$card-border-radius} - 1px) calc(#{$card-border-radius} - 1px);
+    }
+  }
+
+  &__image {
+    width: 100%;
+
+    img {
+      border-radius: calc(#{$card-border-radius} - 1px) calc(#{$card-border-radius} - 1px) 0 0;
+      width: 100%;
+    }
+
+    &:first-child img {
+      border-radius: calc(#{$card-border-radius} - 1px) calc(#{$card-border-radius} - 1px) 0 0;
+    }
+
+    &:last-child img {
+      border-radius: 0 0 calc(#{$card-border-radius} - 1px) calc(#{$card-border-radius} - 1px);
+    }
+  }
+
+  // Card variants
+  &.-portal {
+    border: none;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  &.-widget {
+    border: none;
+    box-shadow: none;
+    background-color: transparent;
+  }
+
+  // Card sizes
+  &.-sm {
+    .chi-card__header,
+    .chi-card__content,
+    .chi-card__footer {
+      padding: 0.75rem;
+    }
+  }
+
+  &.-lg {
+    .chi-card__header,
+    .chi-card__content,
+    .chi-card__footer {
+      padding: 2rem;
+    }
+  }
+}

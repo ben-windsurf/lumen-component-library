@@ -1,0 +1,8 @@
+{
+  "name": "@dhcp/styles",
+  "version": "1.0.0",
+  "main": "chi-components.scss",
+  "files": [
+    "*.scss"
+  ]
+}

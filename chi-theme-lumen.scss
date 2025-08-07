@@ -1,0 +1,165 @@
+// Chi Lumen Theme - Simplified version for component sharing demo
+
+// Lumen Brand Colors
+$lumen-teal-100: #00bcc7;
+$lumen-teal-90: #00a8b3;
+$lumen-teal-80: #00949f;
+$lumen-teal-70: #00808b;
+$lumen-teal-60: #006c77;
+$lumen-teal-50: #005863;
+$lumen-teal-40: #00444f;
+$lumen-teal-30: #00303b;
+$lumen-teal-20: #001c27;
+$lumen-teal-10: #000813;
+
+// Lumen Greys
+$lumen-grey-100: #262425;
+$lumen-grey-90: #343333;
+$lumen-grey-80: #434142;
+$lumen-grey-70: #585657;
+$lumen-grey-60: #6a6869;
+$lumen-grey-50: #949293;
+$lumen-grey-40: #b1b0b0;
+$lumen-grey-30: #d6d3d4;
+$lumen-grey-25: #dfddde;
+$lumen-grey-20: #f2f0f1;
+$lumen-grey-15: #f8f7f7;
+$lumen-grey-10: #fdfcfc;
+
+// Lumen Status Colors
+$lumen-green-70: #00a651;
+$lumen-yellow-70: #f0b323;
+$lumen-red-70: #dc3545;
+$lumen-blue-70: #0066cc;
+
+// Lumen Theme Variables
+.chi-theme-lumen {
+  // Primary colors
+  --chi-color-primary: #{$lumen-teal-70};
+  --chi-color-primary-hover: #{$lumen-teal-80};
+  --chi-color-primary-active: #{$lumen-teal-90};
+
+  // Secondary colors
+  --chi-color-secondary: #{$lumen-grey-70};
+  --chi-color-secondary-hover: #{$lumen-grey-80};
+  --chi-color-secondary-active: #{$lumen-grey-90};
+
+  // Status colors
+  --chi-color-success: #{$lumen-green-70};
+  --chi-color-warning: #{$lumen-yellow-70};
+  --chi-color-danger: #{$lumen-red-70};
+  --chi-color-info: #{$lumen-blue-70};
+
+  // Background colors
+  --chi-color-background-base: #{$lumen-grey-10};
+  --chi-color-background-alt: #{$lumen-grey-15};
+  --chi-color-background-muted: #{$lumen-grey-20};
+
+  // Text colors
+  --chi-color-text-base: #{$lumen-grey-100};
+  --chi-color-text-muted: #{$lumen-grey-70};
+  --chi-color-text-inverse: #ffffff;
+
+  // Border colors
+  --chi-color-border-base: #{$lumen-grey-30};
+  --chi-color-border-light: #{$lumen-grey-25};
+  --chi-color-border-dark: #{$lumen-grey-50};
+
+  // Font family
+  --chi-font-family-base: 'Gotham', Arial, Helvetica, Verdana, sans-serif;
+  --chi-font-family-mono: Menlo, Consolas, 'Liberation Mono', Courier, monospace;
+
+  // Font sizes
+  --chi-font-size-xs: 0.75rem;
+  --chi-font-size-sm: 0.8125rem;
+  --chi-font-size-md: 1rem;
+  --chi-font-size-lg: 1.125rem;
+  --chi-font-size-xl: 1.25rem;
+
+  // Font weights
+  --chi-font-weight-light: 300;
+  --chi-font-weight-normal: 400;
+  --chi-font-weight-semi-bold: 500;
+  --chi-font-weight-bold: 700;
+
+  // Border radius
+  --chi-border-radius-base: 0.25rem;
+  --chi-border-radius-lg: 0.5rem;
+
+  // Shadows
+  --chi-shadow-sm: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+  --chi-shadow-md: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.15);
+  --chi-shadow-lg: 0 0.5rem 1rem rgba(0, 0, 0, 0.175);
+
+  // Component-specific overrides
+  .chi-button.-primary {
+    background-color: var(--chi-color-primary);
+    border-color: var(--chi-color-primary);
+
+    &:hover {
+      background-color: var(--chi-color-primary-hover);
+      border-color: var(--chi-color-primary-hover);
+    }
+
+    &:active {
+      background-color: var(--chi-color-primary-active);
+      border-color: var(--chi-color-primary-active);
+    }
+  }
+
+  .chi-link {
+    color: var(--chi-color-primary);
+
+    &:hover {
+      color: var(--chi-color-primary-hover);
+    }
+  }
+
+  .chi-header {
+    background-color: var(--chi-color-background-base);
+    border-bottom-color: var(--chi-color-border-base);
+  }
+
+  .chi-sidebar {
+    background-color: var(--chi-color-background-alt);
+    border-right-color: var(--chi-color-border-base);
+  }
+
+  .chi-card {
+    background-color: var(--chi-color-background-base);
+    border-color: var(--chi-color-border-light);
+  }
+
+  .chi-tabs__item a.-active {
+    color: var(--chi-color-primary);
+    border-bottom-color: var(--chi-color-primary);
+  }
+
+  .chi-tag.-primary {
+    background-color: var(--chi-color-primary);
+    border-color: var(--chi-color-primary);
+  }
+
+  .chi-progress__bar {
+    background-color: var(--chi-color-primary);
+  }
+
+  .chi-modal__content {
+    background-color: var(--chi-color-background-base);
+  }
+
+  .chi-dropdown__menu {
+    background-color: var(--chi-color-background-base);
+    border-color: var(--chi-color-border-base);
+  }
+
+  .chi-avatar.-primary {
+    background-color: var(--chi-color-primary);
+    border-color: var(--chi-color-primary);
+  }
+
+  .chi-toolbar {
+    background-color: var(--chi-color-background-alt);
+    border-color: var(--chi-color-border-base);
+  }
+}

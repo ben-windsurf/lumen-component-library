@@ -1,0 +1,209 @@
+// Chi Footer Styles - Simplified version with local variables
+// This demonstrates component sharing while avoiding complex SCSS dependency chains
+
+// Basic Chi variables needed for footer
+$font-size-base: 14px;
+$font-size-sm: 12px;
+$font-size-xs: 11px;
+$font-weight-normal: 400;
+$font-weight-semi-bold: 600;
+$line-height: 1.5;
+
+// Footer-specific variables
+$footer-internal-background-color: #f8f9fa;
+$footer-internal-text-color: #6c757d;
+$footer-internal-link-color: #007bff;
+$footer-internal-select-text-color: #495057;
+$footer-internal-border-top-color: #dee2e6;
+$footer-external-background-color: #343a40;
+$footer-external-text-color: #ffffff;
+$footer-external-link-color: #ffffff;
+$footer-external-first-column-link-color: #17a2b8;
+$footer-external-social-link-color: #6c757d;
+$footer-external-social-hover-link-color: #ffffff;
+$footer-external-title-font-weight: 600;
+$footer-external-title-text-transform: uppercase;
+$footer-copyright-font-size: 12px;
+$footer-copyright-line-height: 1.4;
+$footer-dropdown-arrow-icon-color: #38c6f4;
+
+// Responsive breakpoints
+$sm-breakpoint: 576px;
+$md-breakpoint: 768px;
+$lg-breakpoint: 992px;
+
+// Responsive mixin
+@mixin respond-to($media) {
+  @if $media == sm {
+    @media only screen and (min-width: $sm-breakpoint) {
+      @content;
+    }
+  } @else if $media == md {
+    @media only screen and (min-width: $md-breakpoint) {
+      @content;
+    }
+  } @else if $media == lg {
+    @media only screen and (min-width: $lg-breakpoint) {
+      @content;
+    }
+  }
+}
+
+// Chi Footer Component Styles
+.chi-footer {
+  background-color: transparent;
+  font-size: $font-size-base;
+  line-height: $line-height;
+  width: 100%;
+  z-index: 1;
+
+  &__content {
+    position: relative;
+    text-decoration: none;
+    width: 100%;
+  }
+
+  &__internal {
+    background-color: $footer-internal-background-color;
+    display: flex;
+    justify-content: center;
+
+    &-content {
+      align-items: center;
+      color: $footer-internal-text-color;
+      display: flex;
+      flex-direction: column;
+      padding: 2rem;
+      width: 100%;
+
+      @include respond-to(md) {
+        align-items: flex-start;
+        flex-direction: row;
+      }
+    }
+
+    ul {
+      display: flex;
+      flex-direction: column;
+      flex-wrap: wrap;
+      font-size: $font-size-sm;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+
+      @include respond-to(md) {
+        flex-direction: row;
+      }
+
+      li {
+        a {
+          display: block;
+          font-size: $font-size-xs;
+          font-weight: $font-weight-normal;
+          padding: 0.25rem 0.5rem;
+          text-decoration: none;
+
+          &:hover {
+            text-decoration: underline;
+          }
+
+          @include respond-to(md) {
+            flex-direction: row;
+            padding: 0 0.5rem;
+          }
+        }
+      }
+    }
+
+    .chi-footer__copyright {
+      align-items: center;
+      display: flex;
+      font-size: $footer-copyright-font-size;
+      justify-content: center;
+      line-height: $footer-copyright-line-height;
+      max-width: 22rem;
+      padding-top: 0.75rem;
+      text-align: center;
+      width: 100%;
+
+      @include respond-to(md) {
+        max-width: none;
+      }
+    }
+
+    .chi-footer__links {
+      align-items: center;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      justify-content: center;
+      width: 100%;
+
+      a {
+        color: $footer-internal-link-color;
+      }
+
+      ul {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        width: 100%;
+
+        @include respond-to(md) {
+          flex-direction: row;
+        }
+      }
+    }
+  }
+
+  &__external {
+    background-color: $footer-external-background-color;
+    display: flex;
+    justify-content: center;
+
+    &-content {
+      color: $footer-external-text-color;
+      display: flex;
+      flex-direction: column;
+      padding: 2rem;
+      width: 100%;
+
+      @include respond-to(md) {
+        flex-direction: row;
+      }
+    }
+
+    &-links {
+      ul {
+        display: flex;
+        flex-direction: column;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+
+        @include respond-to(md) {
+          flex-direction: row;
+        }
+
+        li {
+          a {
+            color: $footer-external-link-color;
+            display: block;
+            font-size: $font-size-sm;
+            padding: 0.25rem 0.5rem;
+            text-decoration: none;
+
+            &:hover {
+              text-decoration: underline;
+            }
+
+            @include respond-to(md) {
+              padding: 0 0.5rem;
+            }
+          }
+        }
+      }
+    }
+  }
+}

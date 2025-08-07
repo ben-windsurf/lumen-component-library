@@ -1,0 +1,138 @@
+// Chi Link Component - Simplified version for component sharing demo
+
+// Link variables
+$link-color: #007bff;
+$link-hover-color: #0056b3;
+$link-decoration: none;
+$link-hover-decoration: underline;
+
+.chi-link {
+  color: $link-color;
+  text-decoration: $link-decoration;
+  transition: color 0.15s ease-in-out;
+
+  &:hover {
+    color: $link-hover-color;
+    text-decoration: $link-hover-decoration;
+  }
+
+  &:focus {
+    color: $link-hover-color;
+    outline: 0;
+    text-decoration: $link-hover-decoration;
+  }
+
+  // Link variants
+  &.-brand {
+    color: #212529;
+    font-weight: 600;
+
+    &:hover,
+    &:focus {
+      color: #212529;
+      text-decoration: none;
+    }
+  }
+
+  &.-muted {
+    color: #6c757d;
+
+    &:hover,
+    &:focus {
+      color: #495057;
+    }
+  }
+
+  &.-light {
+    color: #ffffff;
+
+    &:hover,
+    &:focus {
+      color: #e9ecef;
+    }
+  }
+
+  &.-dark {
+    color: #343a40;
+
+    &:hover,
+    &:focus {
+      color: #212529;
+    }
+  }
+
+  &.-danger {
+    color: #dc3545;
+
+    &:hover,
+    &:focus {
+      color: #c82333;
+    }
+  }
+
+  &.-success {
+    color: #28a745;
+
+    &:hover,
+    &:focus {
+      color: #1e7e34;
+    }
+  }
+
+  &.-warning {
+    color: #ffc107;
+
+    &:hover,
+    &:focus {
+      color: #e0a800;
+    }
+  }
+
+  &.-info {
+    color: #17a2b8;
+
+    &:hover,
+    &:focus {
+      color: #117a8b;
+    }
+  }
+
+  // Link sizes
+  &.-sm {
+    font-size: 0.875rem;
+  }
+
+  &.-lg {
+    font-size: 1.125rem;
+  }
+
+  // Link states
+  &.-disabled,
+  &:disabled {
+    color: #6c757d;
+    cursor: not-allowed;
+    pointer-events: none;
+    text-decoration: none;
+  }
+
+  // External link indicator
+  &.-external {
+    &::after {
+      content: "↗";
+      display: inline-block;
+      font-size: 0.75em;
+      margin-left: 0.25rem;
+      vertical-align: super;
+    }
+  }
+
+  // No underline variant
+  &.-no-underline {
+    text-decoration: none;
+
+    &:hover,
+    &:focus {
+      text-decoration: none;
+    }
+  }
+}
